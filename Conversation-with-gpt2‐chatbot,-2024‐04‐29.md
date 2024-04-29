@@ -209,3 +209,107 @@ int main(int argc, char *argv[]) {
 This `main.c` file serves as the entry point to the software, orchestrating the initialization, main execution loop, and cleanup of OpenCAD, ensuring that all components work together seamlessly. This setup is designed to be efficient and robust, suitable for integration into a WebAssembly environment for use in web browsers.
 
 > Write src/api/command.c and src/api/api_helpers.c
+
+Below are example implementations for `command.c` and `api_helpers.c` within the `src/api` directory of the OpenCAD project. These files are designed to manage API commands that AI agents use to interact with the CAD system, providing a structured and efficient way for executing CAD operations programmatically.
+
+### `command.c`
+
+This file implements the functions to register and handle commands coming from AI agents.
+
+```c
+#include "api.h"
+#include "command.h"
+#include <string.h>
+#include <stdlib.h>
+
+// Define the structure for a command
+typedef struct Command {
+    char *name;
+    int (*handler)(const char *args);
+} Command;
+
+// List of commands
+static Command command_list[] = {
+    {"draw_line", cmd_draw_line},
+    {"modify_object", cmd_modify_object},
+    {"delete_object", cmd_delete_object}
+};
+static const size_t command_count = sizeof(command_list) / sizeof(command_list[0]);
+
+// Function to register API commands
+int register_api_commands() {
+    // Registration logic if needed
+    printf("API commands registered.\n");
+    return 0; // Return 0 on success
+}
+
+// Handler to process a given command
+int process_command(const char *input) {
+    char command_name[100];
+    const char *args;
+
+    // Parse the command name and arguments
+    args = strchr(input, ' ');
+    size_t cmd_length = args ? (size_t)(args - input) : strlen(input);
+    strncpy(command_name, input, cmd_length);
+    command_name[cmd_length] = '\0';
+    args++;  // Move past the space after command name
+
+    // Match the command name to a command handler
+    for (size_t i = 0; i < command_count; i++) {
+        if (strcmp(command_list[i].name, command_name) == 0) {
+            return command_list[i].handler(args);
+        }
+    }
+
+    fprintf(stderr, "Command not found: %s\n", command_name);
+    return 1; // Return 1 on error
+}
+```
+
+### `api_helpers.c`
+
+This file implements helper functions that the API might use, including the actual command handlers referenced in `command.c`.
+
+```c
+#include "api_helpers.h"
+#include <stdio.h>
+
+// Example implementation of command handlers
+int cmd_draw_line(const char *args) {
+    printf("Drawing line with arguments: %s\n", args);
+    // Logic to parse args and call drawing functions
+    return 0; // Return 0 on success
+}
+
+int cmd_modify_object(const char *args) {
+    printf("Modifying object with arguments: %s\n", args);
+    // Logic to parse args and modify objects in the CAD model
+    return 0;
+}
+
+int cmd_delete_object(const char *args) {
+    printf("Deleting object with arguments: %s\n", args);
+    // Logic to parse args and delete objects from the CAD model
+    return 0;
+}
+```
+
+### Key Components and Functionalities
+
+1. **Command Structure and Registration**:
+   - `Command` struct defines a command's name and its handler.
+   - `command_list` contains all commands available for AI agents.
+   - `register_api_commands()` sets up any necessary structures or registrations needed for handling commands.
+
+2. **Command Parsing and Execution**:
+   - `process_command()` parses the input to extract the command name and arguments.
+   - It compares the command name against registered commands and dispatches the command to the appropriate handler.
+
+3. **Command Handlers**:
+   - Handlers like `cmd_draw_line()`, `cmd_modify_object()`, and `cmd_delete_object()` implement the actual logic required for each command.
+   - These functions would typically interact with the core CAD functionalities to perform operations like drawing, modifying, or deleting objects.
+
+### Integration with the Main System
+
+These implementations assume the presence of a functioning backend where commands can impact the CAD model. The system is designed to be modular, where command handlers can be easily updated or extended without impacting other system parts. This modularity is critical for maintaining and upgrading the CAD system as new features or AI capabilities are developed.
