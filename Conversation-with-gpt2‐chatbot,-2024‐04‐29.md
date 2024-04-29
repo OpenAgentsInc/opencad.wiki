@@ -313,3 +313,5 @@ int cmd_delete_object(const char *args) {
 ### Integration with the Main System
 
 These implementations assume the presence of a functioning backend where commands can impact the CAD model. The system is designed to be modular, where command handlers can be easily updated or extended without impacting other system parts. This modularity is critical for maintaining and upgrading the CAD system as new features or AI capabilities are developed.
+
+> Write docs/api.md.
