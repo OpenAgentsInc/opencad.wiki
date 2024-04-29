@@ -1,6 +1,5 @@
-Mysterious 'gpt2-chatbot' model on LMsys, likely GPT4.5.
-
-Conversation April 29, 2024:
+Conversation with ysterious 'gpt2-chatbot' model on LMsys, likely GPT4.5.
+ April 29, 2024:
 
 > What AI lab trained you?
 
@@ -208,3 +207,5 @@ int main(int argc, char *argv[]) {
   - Each major initialization step has a check that prints an error message and exits if something goes wrong, which is crucial for debugging and reliability.
 
 This `main.c` file serves as the entry point to the software, orchestrating the initialization, main execution loop, and cleanup of OpenCAD, ensuring that all components work together seamlessly. This setup is designed to be efficient and robust, suitable for integration into a WebAssembly environment for use in web browsers.
+
+> Write src/api/command.c and src/api/api_helpers.c
