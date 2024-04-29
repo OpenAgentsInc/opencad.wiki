@@ -1,4 +1,4 @@
-Conversation with ysterious 'gpt2-chatbot' model on LMsys, [likely GPT4.5](https://twitter.com/gfodor/status/1784965347281674538).
+Conversation with mysterious 'gpt2-chatbot' model on LMsys, [likely GPT4.5](https://twitter.com/gfodor/status/1784965347281674538).
  April 29, 2024:
 
 > What AI lab trained you?
