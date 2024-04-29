@@ -315,3 +315,90 @@ int cmd_delete_object(const char *args) {
 These implementations assume the presence of a functioning backend where commands can impact the CAD model. The system is designed to be modular, where command handlers can be easily updated or extended without impacting other system parts. This modularity is critical for maintaining and upgrading the CAD system as new features or AI capabilities are developed.
 
 > Write docs/api.md.
+
+Below is a sample content for `api.md`, which would serve as the API documentation for the OpenCAD software. This documentation is crucial for developers and AI agents looking to interact programmatically with OpenCAD.
+
+```markdown
+# OpenCAD API Documentation
+
+Welcome to the OpenCAD API documentation. This document outlines the commands and functionalities accessible through the OpenCAD API, which allows AI agents and automated scripts to interact with OpenCAD programmatically.
+
+## Overview
+
+The OpenCAD API is designed to be robust and flexible, providing programmatic access to a wide range of CAD functions. These include drawing and manipulating geometric shapes, modifying object properties, and managing the CAD environment.
+
+## Getting Started
+
+To use the OpenCAD API, ensure that your environment is set up to communicate through standardized API calls. Commands are sent as plain text strings and responses are received in the same way, facilitating ease of integration with various programming languages and tools.
+
+## Command List
+
+Below are the commands currently supported by the OpenCAD API. Each command includes a description of its function, the expected arguments, and the format of those arguments.
+
+### 1. Draw Line
+
+- **Command Name**: `draw_line`
+- **Description**: Draws a line between two specified points.
+- **Arguments**:
+  - `x1, y1`: The x and y coordinates of the start point.
+  - `x2, y2`: The x and y coordinates of the end point.
+- **Usage**:
+  ```
+  draw_line x1=50 y1=50 x2=150 y2=150
+  ```
+- **Response**:
+  - On success: `Line drawn successfully`
+  - On failure: `Error: Invalid coordinates`
+
+### 2. Modify Object
+
+- **Command Name**: `modify_object`
+- **Description**: Modifies the properties of an existing object.
+- **Arguments**:
+  - `id`: The unique identifier of the object to modify.
+  - `property`: The property to modify (e.g., `color`, `thickness`).
+  - `value`: The new value for the property.
+- **Usage**:
+  ```
+  modify_object id=123 property=color value=blue
+  ```
+- **Response**:
+  - On success: `Object modified successfully`
+  - On failure: `Error: Object not found`
+
+### 3. Delete Object
+
+- **Command Name**: `delete_object`
+- **Description**: Deletes a specified object from the project.
+- **Arguments**:
+  - `id`: The unique identifier of the object to delete.
+- **Usage**:
+  ```
+  delete_object id=123
+  ```
+- **Response**:
+  - On success: `Object deleted successfully`
+  - On failure: `Error: Object not found`
+
+## Error Handling
+
+Errors are communicated through standard error messages, which are returned as responses to commands. Ensure that your implementation handles these errors gracefully.
+
+## Conclusion
+
+The OpenCAD API is continuously evolving, with new features and commands added regularly. This documentation will be updated to reflect those changes. For any issues or additional support, please contact the OpenCAD development team.
+
+```
+
+### Notes on Documentation Structure
+
+1. **Introduction and Overview**: Briefly introduces the API and its purpose.
+2. **Getting Started**: Provides preliminary setup instructions or prerequisites needed before using the API.
+3. **Command List**: Detailed list of all available API commands, their parameters, usage examples, and possible responses.
+4. **Error Handling**: Describes how errors are returned and suggestions for handling them effectively.
+5. **Conclusion**: Closes with remarks on future updates and contact information for further support.
+
+This documentation format ensures that users can quickly find the information they need to effectively integrate and use the OpenCAD API, whether they are human developers or AI agents.
+
+> Imagine an AI agent that is tasked with iterating on the above specification, including writing and testing the software and all needed testing and deployment. It has access to a browser, shell, deployment environments, and anything else necessary for an end-to-end deployment and production workflow. Please write a prompt with instructions to this agent introducing its purpose, its tools, and how it should act within its agentic loop to fully implement the above product.
+
